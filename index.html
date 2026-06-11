@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Solar Interativo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <div id="sun" class="target-node"></div>
+  <div id="mercury" class="target-node"></div>
+  <div id="venus" class="target-node"></div>
+  <div id="earth" class="target-node"></div>
+  <div id="mars" class="target-node"></div>
+  <div id="jupiter" class="target-node"></div>
+  <div id="saturn" class="target-node"></div>
+  <div id="uranus" class="target-node"></div>
+  <div id="neptune" class="target-node"></div>
+  <div id="pluto" class="target-node"></div>
+
+  <div class="solar-system">
+    
+    <a href="#sun" class="sun celestial"></a>
+    
+    <div class="orbit mercury_orbit"></div>
+    <div class="orbit venus_orbit"></div>
+    <div class="orbit earth_orbit"></div>
+    <div class="orbit mars_orbit"></div>
+    <div class="orbit jupiter_orbit"></div>
+    <div class="orbit saturn_orbit"></div>
+    <div class="orbit uranus_orbit"></div>
+    <div class="orbit neptune_orbit"></div>
+    <div class="orbit pluto_orbit"></div>
+
+    <a href="#mercury" class="planet mercury celestial"></a>
+    <a href="#venus" class="planet venus celestial"></a>
+    <a href="#earth" class="planet earth celestial"></a>
+    <a href="#mars" class="planet mars celestial"></a>
+    <a href="#jupiter" class="planet jupiter celestial"></a>
+    <a href="#saturn" class="planet saturn celestial"></a>
+    <a href="#uranus" class="planet uranus celestial"></a>
+    <a href="#neptune" class="planet neptune celestial"></a>
+    <a href="#pluto" class="planet pluto celestial"></a>
+
+  </div>
+
+  <div class="info-panel">
+    <a href="#" class="btn-fechar">X</a>
+    <h2 class="info-title"></h2>
+    <div class="grid">
+      <div class="grid-item"><strong>Tipo:</strong><br><span class="info-type"></span></div>
+      <div class="grid-item"><strong>Temperatura:</strong><br><span class="info-temp"></span></div>
+      <div class="grid-item detalhe"><strong>Detalhes:</strong><br><span class="info-desc"></span></div>
+    </div>
+  </div>
+</body>
+</html>

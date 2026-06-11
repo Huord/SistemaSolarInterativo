@@ -1,0 +1,198 @@
+:root {
+  --mercury-speed: 4s;
+  --venus-speed: 8s;
+  --earth-speed: 12s;
+  --mars-speed: 16s;
+  --jupiter-speed: 24s;
+  --saturn-speed: 32s;
+  --uranus-speed: 40s;
+  --neptune-speed: 48s;
+  --pluto-speed: 60s;
+
+  --sun-title: "Sol"; --sun-type: "Estrela Anã Amarela"; --sun-temp: "5.500 °C"; --sun-desc: "O centro do nosso sistema. Contém 99,8% de toda a massa do sistema solar.";
+  --mercury-title: "Mercúrio"; --mercury-type: "Rochoso"; --mercury-temp: "430 °C"; --mercury-desc: "O menor planeta do sistema e o mais próximo do Sol.";
+  --venus-title: "Vênus"; --venus-type: "Rochoso"; --venus-temp: "471 °C"; --venus-desc: "O planeta mais quente devido ao seu denso efeito estufa.";
+  --earth-title: "Terra"; --earth-type: "Rochoso"; --earth-temp: "15 °C"; --earth-desc: "Nosso lar. O único planeta conhecido a abrigar vida.";
+  --mars-title: "Marte"; --mars-type: "Rochoso"; --mars-temp: "-65 °C"; --mars-desc: "O Planeta Vermelho. Possui o maior vulcão do sistema solar (Monte Olimpo).";
+  --jupiter-title: "Júpiter"; --jupiter-type: "Gigante Gasoso"; --jupiter-temp: "-110 °C"; --jupiter-desc: "O maior planeta. Sua 'Grande Mancha Vermelha' é uma tempestade gigante.";
+  --saturn-title: "Saturno"; --saturn-type: "Gigante Gasoso"; --saturn-temp: "-140 °C"; --saturn-desc: "Famoso por seu complexo e belo sistema de anéis feitos de gelo e rocha.";
+  --uranus-title: "Urano"; --uranus-type: "Gigante de Gelo"; --uranus-temp: "-195 °C"; --uranus-desc: "Gira de lado! Sua rotação é inclinada em quase 90 graus.";
+  --neptune-title: "Netuno"; --neptune-type: "Gigante de Gelo"; --neptune-temp: "-200 °C"; --neptune-desc: "O planeta mais distante, escuro e com os ventos mais fortes do sistema.";
+  --pluto-title: "Plutão"; --pluto-type: "Planeta Anão"; --pluto-temp: "-225 °C"; --pluto-desc: "Rebaixado a planeta anão em 2006. Tem um 'coração' de gelo na superfície.";
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  background-color: #000000;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+.target-node { display: none; }
+
+.solar-system {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw; height: 100vh;
+}
+
+.celestial {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: block;
+}
+
+.orbit {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.planet {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.8s ease, opacity 0.5s ease;
+}
+
+.solar-system:has(.planet:hover, .sun:hover) .planet,
+.solar-system:has(.planet:hover, .sun:hover) .sun {
+  animation-play-state: paused !important;
+}
+
+.planet:hover, .sun:hover {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+  z-index: 50;
+}
+
+.sun {
+  width: 100px; height: 100px;
+  background-image: url("Images/Sun.png");
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.8s ease, opacity 0.5s ease;
+}
+
+.mercury_orbit { width: 150px; height: 150px; }
+.mercury { width: 20px; height: 20px; background-image: url("Images/Mercury.png"); animation: orb-mercury var(--mercury-speed) linear infinite; }
+@keyframes orb-mercury { from { transform: translate(-50%, -50%) rotate(0deg) translateX(75px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(75px) rotate(-360deg); } }
+
+.venus_orbit { width: 210px; height: 210px; }
+.venus { width: 29px; height: 29px; background-image: url("Images/Venus.png"); animation: orb-venus var(--venus-speed) linear infinite; }
+@keyframes orb-venus { from { transform: translate(-50%, -50%) rotate(0deg) translateX(105px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(105px) rotate(-360deg); } }
+
+.earth_orbit { width: 300px; height: 300px; }
+.earth { width: 34px; height: 34px; background-image: url("Images/Earth.png"); animation: orb-earth var(--earth-speed) linear infinite; }
+@keyframes orb-earth { from { transform: translate(-50%, -50%) rotate(0deg) translateX(150px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(150px) rotate(-360deg); } }
+
+.mars_orbit { width: 400px; height: 400px; }
+.mars { width: 23px; height: 23px; background-image: url("Images/Mars.png"); animation: orb-mars var(--mars-speed) linear infinite; }
+@keyframes orb-mars { from { transform: translate(-50%, -50%) rotate(0deg) translateX(200px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(200px) rotate(-360deg); } }
+
+.jupiter_orbit { width: 500px; height: 500px; }
+.jupiter { width: 48px; height: 48px; background-image: url("Images/Jupiter.png"); animation: orb-jupiter var(--jupiter-speed) linear infinite; }
+@keyframes orb-jupiter { from { transform: translate(-50%, -50%) rotate(0deg) translateX(250px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(250px) rotate(-360deg); } }
+
+.saturn_orbit { width: 630px; height: 630px; }
+.saturn { width: 43px; height: 43px; background-image: url("Images/Saturn.png"); animation: orb-saturn var(--saturn-speed) linear infinite; }
+@keyframes orb-saturn { from { transform: translate(-50%, -50%) rotate(0deg) translateX(315px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(315px) rotate(-360deg); } }
+
+.uranus_orbit { width: 750px; height: 750px; }
+.uranus { width: 40px; height: 40px; background-image: url("Images/Uranus.png"); animation: orb-uranus var(--uranus-speed) linear infinite; }
+@keyframes orb-uranus { from { transform: translate(-50%, -50%) rotate(0deg) translateX(375px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(375px) rotate(-360deg); } }
+
+.neptune_orbit { width: 850px; height: 850px; }
+.neptune { width: 38px; height: 38px; background-image: url("Images/Neptune.png"); animation: orb-neptune var(--neptune-speed) linear infinite; }
+@keyframes orb-neptune { from { transform: translate(-50%, -50%) rotate(0deg) translateX(425px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(425px) rotate(-360deg); } }
+
+.pluto_orbit { width: 950px; height: 950px; }
+.pluto { width: 15px; height: 15px; background-image: url("Images/Pluto.png"); background-color: #555; animation: orb-pluto var(--pluto-speed) linear infinite; }
+@keyframes orb-pluto { from { transform: translate(-50%, -50%) rotate(0deg) translateX(475px) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg) translateX(475px) rotate(-360deg); } }
+
+.target-node:target ~ .solar-system .planet,
+.target-node:target ~ .solar-system .sun {
+  animation-play-state: paused !important;
+}
+
+.target-node:target ~ .solar-system .orbit,
+.target-node:target ~ .solar-system .celestial {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#sun:target ~ .solar-system .sun { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(2) !important; z-index: 100; }
+#mercury:target ~ .solar-system .mercury { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(8) !important; z-index: 100; }
+#venus:target ~ .solar-system .venus { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(7) !important; z-index: 100; }
+#earth:target ~ .solar-system .earth { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(6) !important; z-index: 100; }
+#mars:target ~ .solar-system .mars { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(7) !important; z-index: 100; }
+#jupiter:target ~ .solar-system .jupiter { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(4) !important; z-index: 100; }
+#saturn:target ~ .solar-system .saturn { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(4) !important; z-index: 100; }
+#uranus:target ~ .solar-system .uranus { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(5) !important; z-index: 100; }
+#neptune:target ~ .solar-system .neptune { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(5) !important; z-index: 100; }
+#pluto:target ~ .solar-system .pluto { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(10) !important; z-index: 100; }
+
+.info-panel {
+  display: none;
+  position: absolute;
+  top: auto; bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(15, 15, 20, 0.9);
+  border: 1px solid #444;
+  padding: 25px;
+  border-radius: 0px;
+  color: white;
+  width: 90%; max-width: 500px;
+  z-index: 200;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+:is(#sun:target, #mercury:target, #venus:target, #earth:target, #mars:target, #jupiter:target, #saturn:target, #uranus:target, #neptune:target, #pluto:target) ~ .info-panel {
+  display: block;
+}
+
+.btn-fechar {
+  position: absolute;
+  top: 10px; right: 15px;
+  color: #ff5555; text-decoration: none;
+  font-weight: bold; font-size: 18px;
+}
+
+.grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 15px; 
+  margin-top: 20px; 
+}
+
+.grid-item { background-color: #222; padding: 12px; border-radius: 0px; font-size: 14px; text-align: left; }
+.grid-item strong { color: #009dff;}
+.grid-item.detalhe {grid-column: span 2; }
+
+#sun:target ~ .info-panel { --current-title: var(--sun-title); --current-type: var(--sun-type); --current-temp: var(--sun-temp); --current-desc: var(--sun-desc); }
+#mercury:target ~ .info-panel { --current-title: var(--mercury-title); --current-type: var(--mercury-type); --current-temp: var(--mercury-temp); --current-desc: var(--mercury-desc); }
+#venus:target ~ .info-panel { --current-title: var(--venus-title); --current-type: var(--venus-type); --current-temp: var(--venus-temp); --current-desc: var(--venus-desc); }
+#earth:target ~ .info-panel { --current-title: var(--earth-title); --current-type: var(--earth-type); --current-temp: var(--earth-temp); --current-desc: var(--earth-desc); }
+#mars:target ~ .info-panel { --current-title: var(--mars-title); --current-type: var(--mars-type); --current-temp: var(--mars-temp); --current-desc: var(--mars-desc); }
+#jupiter:target ~ .info-panel { --current-title: var(--jupiter-title); --current-type: var(--jupiter-type); --current-temp: var(--jupiter-temp); --current-desc: var(--jupiter-desc); }
+#saturn:target ~ .info-panel { --current-title: var(--saturn-title); --current-type: var(--saturn-type); --current-temp: var(--saturn-temp); --current-desc: var(--saturn-desc); }
+#uranus:target ~ .info-panel { --current-title: var(--uranus-title); --current-type: var(--uranus-type); --current-temp: var(--uranus-temp); --current-desc: var(--uranus-desc); }
+#neptune:target ~ .info-panel { --current-title: var(--neptune-title); --current-type: var(--neptune-type); --current-temp: var(--neptune-temp); --current-desc: var(--neptune-desc); }
+#pluto:target ~ .info-panel { --current-title: var(--pluto-title); --current-type: var(--pluto-type); --current-temp: var(--pluto-temp); --current-desc: var(--pluto-desc); }
+
+.info-title::after { content: var(--current-title); }
+.info-type::after { content: var(--current-type); }
+.info-temp::after { content: var(--current-temp); }
+.info-desc::after { content: var(--current-desc); }
